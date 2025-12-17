@@ -390,6 +390,7 @@ const crypto = require('crypto');
 const { SendEmail } = require('./SendEmail');
 const jwt = require("jsonwebtoken");
 const User = require('./User');
+require('dotenv').config()
 
 app.use(cors({
   origin: "http://localhost:5173",
@@ -398,11 +399,18 @@ app.use(cors({
 
 app.use(express.json());
 
-mongoose.connect(
-  "mongodb+srv://Dishaaaa:Disha%402006@cluster0.ue4wel0.mongodb.net/Project-0"
-)
-.then(() => console.log("DB connected..."))
-.catch(err => console.error("DB connection error:", err));
+// mongoose.connect(
+//   "mongodb+srv://Dishaaaa:Disha%402006@cluster0.ue4wel0.mongodb.net/Project-0"
+// )
+// .then(() => console.log("DB connected..."))
+// .catch(err => console.error("DB connection error:", err));
+mongoose.connect(process.env.MONGO_URL).
+   then(() => {
+      console.log("db conneted...");
+   })
+   .catch(err => console.log(err));
+
+
 
 app.get('/', (req, res) => res.send("Hello"));
 
