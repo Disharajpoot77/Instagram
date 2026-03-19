@@ -17,7 +17,7 @@ const Forgot = () => {
  <span className='italic text-4xl font-semibold text-white mx-5'>Instagram</span>
     <br></br>
 <input onChange={(e)=>{setemail(e.target.value)}} type='email' placeholder='enter your email' style={{background:"gray", padding:"7px 12px",borderRadius:"10px"}}></input>
-<button onClick={fun1} style={{ background:"blue",color:"white",border:"2px solid white",padding:"7px 50px",borderRadius:"10px"}}>Send reset link</button>
+<button onClick={fun1} style={{ background:"blue", color:"white",border:"2px solid white",padding:"7px 50px",borderRadius:"10px"}}>Send reset link</button>
 
 
   </div>
