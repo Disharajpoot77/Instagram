@@ -57,7 +57,7 @@ const Upload = () => {
       {/* <div className="bg-black w-1/5 border-r border-gray-800 p-5 flex flex-col gap-6 text-lg">
           <h1 className="text-3xl text-white font-bold mb-6"> Instagram</h1>
           <Link to="/UI"><button className="hover:text-black cursor-pointer w-50 bg-pink-500 rounded-xl p-1">Home</button></Link>
-          <Link to="/profile"><button className="hover:text-black cursor-pointer w-50 bg-pink-500 rounded-xl p-1">Profile</button></Link>
+          // <Link to="/profile"><button className="hover:text-black cursor-pointer w-50 bg-pink-500 rounded-xl p-1">Profile</button></Link>
          <button className="hover:text-black cursor-pointer bg-pink-500 rounded-xl p-1">Explore</button>
         <button className="hover:text-black cursor-pointer bg-pink-500 rounded-xl p-1">Reels</button>
          <button className="hover:text-black cursor-pointer bg-pink-500 rounded-xl p-1">Messages</button>
