@@ -1,7 +1,7 @@
 // Notification.js
 const mongoose = require("mongoose");
 
-const notificationSchema = new mongoose.Schema(
+const notificationSchema=new mongoose.Schema(
   {
     to: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },   // jis user ko notification milegi
     from: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true }, // jisne trigger kiya
