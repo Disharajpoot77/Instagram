@@ -53,9 +53,9 @@ const App = () => {
         <Route path='/' element={<Homeinsta/>} /> 
         <Route path='/signup' element={<Singhup/>} />
         <Route path='/forgot' element={<Forgot/>} />
-        <Route path='/reset/:token' element={<Reset/>}></Route> 
-        <Route path='/upload' element={<Upload/>} />
-        <Route path='/UI' element={<UI/>} />
+        <Route path= '/reset/:token' element={<Reset/>}></Route> 
+        <Route path= '/upload' element={<Upload/>} />
+        <Route path= '/UI' element={<UI/>} />
         <Route path='/profile' element={<Profile/>} />
       </Routes>
     </div>

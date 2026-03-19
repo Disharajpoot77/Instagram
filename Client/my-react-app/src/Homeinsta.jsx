@@ -21,8 +21,8 @@ const Homeinsta = () => {
 	  setshow({data})
 	  console.log(show);
 	 let  response = await axios.post("http://localhost:4000/login",data);
-	 console.log( "server res",response.data.token);
-	 localStorage.setItem("token",response.data.token);
+	 console.log( "server res", response.data.token);
+	 localStorage.setItem("token", response.data.token);
 	 
 	}
 
