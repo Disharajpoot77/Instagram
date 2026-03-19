@@ -13,4 +13,4 @@ let CommentSchema = mongoose.Schema({
         required:true
     }
 })
-module.exports = mongoose.model('comment',CommentSchema);
+module.exports = mongoose.model('comment', CommentSchema);

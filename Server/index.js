@@ -411,7 +411,7 @@ mongoose.connect('mongodb://127.0.0.1:27017/insta')
 
 
 
-app.get('/', (req, res) => res.send("Hello"));
+app.get('/' , (req, res) => res.send("Hello"));
 
 const auth = (req, res, next) => {
   const token = req.headers.authorization;
@@ -516,7 +516,7 @@ app.post('/upload', auth, async (req, res) => {
 });
 
 // ===== GET POSTS =====
-app.get("/upload", async (req, res) => {
+app.get("/upload" , async (req, res) => {
   try {
     const uploads = await Upload.find().populate("user", "userName email");
     res.json(uploads);
