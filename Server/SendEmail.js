@@ -11,7 +11,7 @@ const SendEmail=async (to,subject,text)=>{
 	});
     const mailOptions={
      from:'rajpootdisha42@gmail.com',
-	 to,
+	 to ,
 	 subject,
 	 text,
 	};
