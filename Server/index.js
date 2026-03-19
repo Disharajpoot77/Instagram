@@ -399,16 +399,15 @@ app.use(cors({
 
 app.use(express.json());
 
-// mongoose.connect(
-//   "mongodb+srv://Dishaaaa:Disha%402006@cluster0.ue4wel0.mongodb.net/Project-0"
-// )
-// .then(() => console.log("DB connected..."))
-// .catch(err => console.error("DB connection error:", err));
-mongoose.connect(process.env.MONGO_URL).
-   then(() => {
-      console.log("db conneted...");
-   })
-   .catch(err => console.log(err));
+mongoose.connect('mongodb://127.0.0.1:27017/insta')
+  
+.then(() => console.log("DB connected..."))
+.catch(err => console.error("DB connection error:", err));
+// mongoose.connect(process.env.MONGO_URL).
+//    then(() => {
+//       console.log("db conneted...");
+//    })
+//    .catch(err => console.log(err));
 
 
 
@@ -641,6 +640,62 @@ app.get("/my-posts", auth, async (req, res) => {
           console.log(isMatch);
           
  })
+
+
+// Add this in your server file (where auth is available)
+app.post("/comment/:postId", auth, async (req, res) => {
+  try {
+    const { postId } = req.params;
+    const { text } = req.body;
+    const userId = req.user._id; // from token
+
+    if (!text) return res.status(400).json({ msg: "text required" });
+    if (!postId) return res.status(400).json({ msg: "postId required" });
+
+    // Optional: check post exists
+    const post = await Upload.findById(postId);
+    if (!post) return res.status(404).json({ msg: "Post not found" });
+
+    const newComment = new Comment({
+      text,
+      post: postId,
+      user: userId
+    });
+
+    await newComment.save();
+
+    // Optionally populate and return
+    const populated = await newComment.populate("user", "name email").execPopulate?.() || await Comment.findById(newComment._id).populate("user", "name email");
+
+    return res.status(201).json({
+      msg: "Comment added successfully",
+      comment: populated
+    });
+  } catch (error) {
+    console.error("COMMENT ADD ERROR:", error);
+    return res.status(500).json({ msg: "Server error", error: error.message });
+  }
+});
+
+// Get comments for a particular post
+app.get("/comments/:postId", async (req, res) => {
+  try {
+    const { postId } = req.params;
+
+    const comments = await Comment.find({ post: postId })
+      .populate("user", "name email")   // 
+      .sort({ createdAt: 1 });         
+
+    res.json(comments);
+  } catch (err) {
+    console.log("GET COMMENTS ERROR:", err);
+    res.status(500).json({ msg: "Server error" });
+  }
+});
+
+
+
+
 
 
  app.post("/story",auth,async(req,res)=>{
