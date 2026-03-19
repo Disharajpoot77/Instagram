@@ -45,6 +45,7 @@ const Upload = () => {
 
 
 	} catch (error) {
+    
 	  console.error("Error uploading image:", error.message);
 	  alert("Error uploading image: " + error.message);
 	}
