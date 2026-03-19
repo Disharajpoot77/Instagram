@@ -10,6 +10,7 @@ const Singhup = () => {
 	  passWord:""
 	})
 	function fun1(e){
+		
 	  let  {name,value}=    e.target
 	  Setdata({...data,[name]:value})
 	  console.log(data);
