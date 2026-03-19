@@ -473,11 +473,13 @@ const UI = () => {
     if (!userId) {
       alert("User info missing. Login again.");
       return;
+ 
     }
 
     try {
       // your backend endpoint: POST /:postId  (body: { text, userId })
       const res = await axios.post(
+          console.log(postId),
         `${API}/${postId}`,
         { text, userId },
         { headers: { Authorization: token } }
@@ -502,6 +504,7 @@ const UI = () => {
       alert("Comment failed — check console.");
     }
   };
+
 
   return (
 
