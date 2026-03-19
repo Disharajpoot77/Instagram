@@ -15,5 +15,5 @@ const StorySchema=new mongoose.Schema(
 },
     {timestamps:true}
 );
-StorySchema.index({expiresAt:1},{expireAfterSeconds:0});
+StorySchema.index({expiresAt : 1},{expireAfterSeconds:0});
 module.exports=mongoose.model("story",StorySchema);
